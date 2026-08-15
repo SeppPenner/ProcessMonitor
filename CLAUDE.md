@@ -57,7 +57,7 @@ runtime contract is convention based and this project depends on it:
 dotnet build src/ProcessMonitor.sln
 ```
 
-- Single target framework `net9.0-windows`, `WinExe`, `UseWindowsForms`, `RuntimeIdentifiers`
+- Single target framework `net10.0-windows`, `WinExe`, `UseWindowsForms`, `RuntimeIdentifiers`
   `win-x64`. This is a Windows only application, the performance counter API it uses exists nowhere
   else.
 - All build properties live directly in `src/ProcessMonitor/ProcessMonitor.csproj`. There is no
