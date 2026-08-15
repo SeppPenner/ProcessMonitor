@@ -21,6 +21,10 @@
             <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>
         <PackageReference Include="HaemmerElectronics.SeppPenner.Language" Version="1.1.8" />
+        <!-- Not used by this project, but System.Windows.Forms.DataVisualization calls
+             ChartImage.DataBind on every render and that method needs System.Data.SqlClient.
+             Without this reference every chart fails to paint with a FileNotFoundException. -->
+        <PackageReference Include="System.Data.SqlClient" Version="4.9.1" />
         <PackageReference Include="System.Windows.Forms.DataVisualization" Version="1.0.0-prerelease.20110.1" />
     </ItemGroup>
 

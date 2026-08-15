@@ -31,11 +31,13 @@ Layout inside `src/ProcessMonitor`:
 - `ProcessMonitor.ico`: application and installer icon, about 345 kB. `License.txt`: shipped next to
   the executable.
 
-Three NuGet packages, all referenced directly in the project file:
+Four NuGet packages, all referenced directly in the project file:
 
 - `GitVersion.MsBuild`, versioning out of the git tags.
 - `HaemmerElectronics.SeppPenner.Language`, the translation.
 - `System.Windows.Forms.DataVisualization`, the chart control.
+- `System.Data.SqlClient`, which no line of this project uses, see the quirks below. Removing it
+  breaks both charts at runtime without any compiler complaint.
 
 Translation comes from the package
 [HaemmerElectronics.SeppPenner.Language](https://www.nuget.org/packages/HaemmerElectronics.SeppPenner.Language/)
@@ -113,6 +115,12 @@ Follow the surrounding code, it is consistent throughout the hand written files:
 
 Do not silently "clean up" these, they are existing behaviour:
 
+- **The `System.Data.SqlClient` reference is not dead weight.** `ChartPicture.Paint` calls
+  `ChartImage.DataBind` on every single render, no matter whether a data source is set, and that
+  method pulls in `System.Data.SqlClient, Version=4.6.0.0`. The chart package does not ship it, so
+  without the explicit reference both charts paint nothing but a red cross and every `SaveImage`
+  call throws `FileNotFoundException`. The compiler cannot see any of this, an "unused reference"
+  cleanup silently breaks the program.
 - **`System.Windows.Forms.DataVisualization` cannot be updated.** `1.0.0-prerelease.20110.1` from
   2020 is the newest version that ever existed, the package never got a stable release. Because of
   that `dotnet list package --outdated` prints "not found in the sources" for it, it is not a broken
