@@ -150,11 +150,10 @@ Do not silently "clean up" these, they are existing behaviour:
   process identifier and nothing else.
 - **`.gitignore` excludes `*.exe` and `[Bb]in`**, yet `Setup/ProcessMonitor-Setup.exe` is tracked. It
   was added with `git add -f` and has to be updated the same way for every release.
-- **`Setup/ProcessMonitor-Setup.iss` has no BOM** and its single non ASCII byte is the `0xE4` of
-  `Hämmer Electronics`, so the file is Windows-1252. Inno Setup 6 reads a script as UTF-8 only when a
-  BOM is there, otherwise it interprets the system ANSI codepage, and that only happens to match on a
-  Western European Windows. Do not save the file as "UTF-8 without BOM", that turns the publisher
-  into `HÃ¤mmer Electronics` in the installer.
+- **`Setup/ProcessMonitor-Setup.iss` is UTF-8 with BOM** and has to stay that way. Inno Setup 6 reads
+  a script as UTF-8 only when the BOM is there, without it the file is interpreted in the system ANSI
+  codepage and `Hämmer Electronics` becomes `HÃ¤mmer Electronics` in the installer. Editors that save
+  "UTF-8 without BOM" by default silently break this.
 - **`src/ProcessMonitor.sln.DotSettings`** is tracked and holds nothing but a ReSharper user
   dictionary (`H_00E4mmer`, `Mddhhmmss`, `Processlog`). Leave it alone.
 

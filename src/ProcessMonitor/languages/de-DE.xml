@@ -59,5 +59,9 @@
 			<Key>SaveImageAs</Key>
 			<Value>Bild speichern unter...</Value>
 		</Word>
+		<Word>
+			<Key>ErrorTitle</Key>
+			<Value>Fehler</Value>
+		</Word>
 	</Words>
 </Language>

@@ -87,6 +87,17 @@ public partial class Main : Form
     }
 
     /// <summary>
+    /// Shows an exception in a message box.
+    /// </summary>
+    /// <param name="ex">The exception.</param>
+    private void ShowError(Exception ex)
+    {
+        var title = this.languageManager.GetCurrentLanguage().GetWord("ErrorTitle");
+        var text = $"{ex.Message}{Environment.NewLine}{Environment.NewLine}{ex.StackTrace}";
+        MessageBox.Show(text, title, MessageBoxButtons.OK, MessageBoxIcon.Error);
+    }
+
+    /// <summary>
     /// Initializes the language manager.
     /// </summary>
     private void InitializeLanguageManager()
@@ -306,7 +317,7 @@ public partial class Main : Form
         catch (Exception ex)
         {
             this.ButtonEndMeasuringClick(sender, e);
-            MessageBox.Show(ex.Message + ex.StackTrace, ex.Message, MessageBoxButtons.OK, MessageBoxIcon.Error);
+            this.ShowError(ex);
         }
     }
 
@@ -412,7 +423,7 @@ public partial class Main : Form
         catch (Exception ex)
         {
             this.ButtonEndMeasuringClick(sender, e);
-            MessageBox.Show(ex.Message + ex.StackTrace, ex.Message, MessageBoxButtons.OK, MessageBoxIcon.Error);
+            this.ShowError(ex);
         }
     }
 
