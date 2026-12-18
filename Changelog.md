@@ -1,5 +1,6 @@
 # Change history
 
+* **Version 1.0.9.0 (2026-12-18)** : Updated the NuGet packages and moved to Net 11.0.
 * **Version 1.0.8.0 (2026-08-15)** : Updated Nuget packages, moved to Net 10.0, fixed the charts that never rendered, fixed the error message box and the setup script encoding, publishing the setup content self contained now.
 * **Version 1.0.7.0 (2025-01-09)** : Updated Nuget packages, added audit mode, moved to Net9.0.
 * **Version 1.0.6.0 (2024-01-04)** : Updated nuget packages, moved to Net 8.0.
